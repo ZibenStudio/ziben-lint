@@ -63,6 +63,21 @@ Les imports serveur reconnus : `server-only`, un dossier `server/`, un fichier
 `*.server` ; cote client : `client-only`, `*.client`. `npm run test:front`
 verifie chaque regle sur `fixtures/front`.
 
+## Preset des tests (mocks de module)
+
+`@ziben/lint-config/eslint-tests` refuse `vi.mock`, `vi.doMock`, `jest.mock` et
+`jest.doMock` dans les fichiers `*.test.*` et `*.spec.*`. Un fichier qui en a
+deja garde un plafond dans `legacyMocks`. La liste ne peut que retrecir : un
+mock de plus depasse le plafond, un mock retire oblige a abaisser le plafond ou
+a sortir le fichier de la liste. Regle reprise de `t3code/no-mock-soup-in-tests`
+(t3code, PR 53201) ; `vi.fn` et `vi.spyOn` restent permis.
+
+```js
+// eslint.config.mjs du projet
+import { zibenTests } from '@ziben/lint-config/eslint-tests';
+export default [...base, ...zibenTests({ legacyMocks: { 'src/a.test.ts': 2 } })];
+```
+
 ## Ce qui reste au projet
 
 Ce qui nomme un client n'a rien a faire ici : le prefixe de classe, les jetons

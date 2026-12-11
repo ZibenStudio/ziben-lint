@@ -1,0 +1,1 @@
+jest.doMock('posthog-js');

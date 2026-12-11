@@ -1,17 +1,19 @@
 {
   "name": "@ziben/lint-config",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Bases stylelint et eslint des projets Ziben (Odoo, et preset TypeScript React Next Payload). Aucune regle propre a un client.",
   "license": "MIT",
   "exports": {
     "./stylelint": "./stylelint.json",
     "./eslint": "./eslint.mjs",
-    "./eslint-front": "./eslint-front.mjs"
+    "./eslint-front": "./eslint-front.mjs",
+    "./eslint-tests": "./eslint-tests.mjs"
   },
   "files": [
     "stylelint.json",
     "eslint.mjs",
-    "eslint-front.mjs"
+    "eslint-front.mjs",
+    "eslint-tests.mjs"
   ],
   "peerDependencies": {
     "eslint": ">=10",
@@ -38,7 +40,8 @@
     "typescript-eslint": "^8.73.0"
   },
   "scripts": {
-    "test:front": "node tools/test-front.mjs"
+    "test:front": "node tools/test-front.mjs",
+    "test:tests": "node tools/test-tests.mjs"
   },
   "peerDependenciesMeta": {
     "typescript-eslint": {

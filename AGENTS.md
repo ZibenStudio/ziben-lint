@@ -54,6 +54,14 @@ Cote projets : `pre-commit autoupdate` pour le Python, `npm update
 Next et Payload. Une regle ajoutee ou changee garde un cas mauvais et un cas bon
 dans `fixtures/front` et une ligne dans `tools/test-front.mjs` (`npm run test:front`).
 
+## Preset des tests
+
+`eslint-tests.mjs` (export `./eslint-tests`) porte la regle des mocks de module.
+Un cas change garde son fichier dans `fixtures/tests/src` et une ligne dans
+`tools/test-tests.mjs` (`npm run test:tests`). Le plafond d'un fichier de
+`legacyMocks` ne se releve jamais : un mock de plus dans un fichier existant se
+traite comme dans un fichier neuf.
+
 ## Desactiver une regle
 
 Seulement sur preuve, et la preuve va dans le message de commit. Les regles
